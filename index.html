@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Экспертное заключение — Алексею</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#1F3B36;
+    --primary-dark:#16302B;
+    --tint:#EAF3EF;
+    --white:#FFFFFF;
+    --accent:#C0743C;
+    --accent-light:#F3E1D2;
+    --ink:#202B28;
+    --muted:#5C6B67;
+    --green:#3F7D5C;
+    --green-light:#E4F0EA;
+    --red:#A4432E;
+    --red-light:#F7E7E1;
+    --sage:#8FA79E;
+    --border:#E2E9E6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.55;
+  }
+  h1,h2,h3{ font-family:'Lora',Georgia,serif; color:var(--primary); margin:0; }
+  a{ color:var(--accent); }
+  .wrap{ max-width:980px; margin:0 auto; padding:0 28px; }
+  .eyebrow{
+    text-transform:uppercase; letter-spacing:.12em; font-size:11.5px; font-weight:600;
+    color:var(--accent); margin-bottom:10px;
+  }
+  .hero{
+    background:var(--primary); color:var(--white); padding:76px 0 56px;
+  }
+  .hero .eyebrow{ color:#9FC2B7; }
+  .hero h1{ color:var(--white); font-size:40px; line-height:1.18; margin-bottom:22px; max-width:740px; }
+  .hero p.lead{ color:#D9E8E2; font-size:16px; max-width:640px; margin-bottom:36px; }
+  .meta{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:20px;
+    background:var(--primary-dark); border-radius:10px; padding:22px 26px; max-width:760px;
+  }
+  .meta div span.k{ display:block; text-transform:uppercase; font-size:10.5px; letter-spacing:.1em; color:var(--accent); font-weight:600; margin-bottom:4px;}
+  .meta div span.v{ font-size:14.5px; }
+  .signed{ margin-top:26px; font-style:italic; color:#9FC2B7; font-size:14px; }
+
+  nav.toc{ background:var(--tint); border-bottom:1px solid var(--border); padding:22px 0; }
+  nav.toc ol{ columns:2; column-gap:40px; margin:0; padding-left:22px; font-size:14px; }
+  nav.toc li{ margin-bottom:7px; }
+  nav.toc a{ color:var(--ink); text-decoration:none; }
+  nav.toc a:hover{ color:var(--accent); }
+
+  section{ padding:56px 0; border-bottom:1px solid var(--border); }
+  section.dark{ background:var(--primary); color:var(--white); border-bottom:none; }
+  section.dark h2{ color:var(--white); }
+  .num{ font-family:'Lora',serif; font-size:13px; color:var(--accent); font-weight:600; margin-bottom:6px; }
+  section h2{ font-size:26px; margin-bottom:10px; max-width:760px; }
+  section p.sub{ color:var(--muted); font-style:italic; margin:0 0 28px; max-width:760px; font-size:14.5px; }
+  section.dark p.sub{ color:#B9CFC7; }
+
+  .cards{ display:grid; gap:16px; }
+  .cards.two{ grid-template-columns:1fr 1fr; }
+  @media (max-width:720px){ .cards.two{ grid-template-columns:1fr; } nav.toc ol{ columns:1; } }
+
+  .card{ background:var(--tint); border-radius:10px; padding:22px 24px; }
+  .card.accent{ background:var(--accent-light); }
+  .card.green{ background:var(--green-light); }
+  .card.red{ background:var(--red-light); }
+  .card.dark{ background:var(--primary-dark); color:#E7F0EC; }
+  .card .label{ text-transform:uppercase; font-size:10.5px; letter-spacing:.09em; font-weight:700; margin-bottom:10px; color:var(--muted); }
+  .card.accent .label{ color:var(--accent); }
+  .card.green .label{ color:var(--green); }
+  .card.red .label{ color:var(--red); }
+
+  .rows{ display:flex; flex-direction:column; gap:12px; }
+  .row{ display:flex; gap:18px; background:var(--tint); border-radius:10px; padding:18px 22px; align-items:flex-start; }
+  .row.accent{ background:var(--accent-light); }
+  .row .dot{
+    flex:none; width:34px; height:34px; border-radius:50%; background:var(--primary);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px;
+    font-family:'Lora',serif;
+  }
+  .row.copper .dot{ background:var(--accent); }
+  .row .rt h4{ font-family:'Lora',serif; font-size:15.5px; color:var(--primary); margin:0 0 4px; }
+  .row .rt p{ margin:0; font-size:14px; color:var(--ink); }
+
+  table{ width:100%; border-collapse:collapse; font-size:14px; margin-top:6px; }
+  table th, table td{ text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+  table th{ font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700; }
+  table.tight td{ padding:8px 10px; }
+
+  .quote{ background:var(--primary-dark); color:#E7F0EC; border-radius:10px; padding:26px 28px; font-style:italic; font-size:15px; line-height:1.6; margin-bottom:28px; }
+
+  ul.plain{ margin:0; padding-left:18px; }
+  ul.plain li{ margin-bottom:9px; font-size:14.5px; }
+  ul.check{ list-style:none; margin:0; padding:0; }
+  ul.check li{ margin-bottom:11px; font-size:14px; padding-left:22px; position:relative; }
+  ul.check li:before{ content:"✓"; position:absolute; left:0; color:var(--green); font-weight:700; }
+  ul.cross{ list-style:none; margin:0; padding:0; }
+  ul.cross li{ margin-bottom:11px; font-size:14px; padding-left:22px; position:relative; }
+  ul.cross li:before{ content:"×"; position:absolute; left:0; color:var(--red); font-weight:700; }
+
+  .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .stat-card{ background:var(--tint); border-radius:10px; padding:24px; }
+  .stat-card.accent{ background:var(--accent-light); }
+  .stat-card .k{ text-transform:uppercase; font-size:10.5px; letter-spacing:.09em; color:var(--muted); font-weight:700; margin-bottom:10px; }
+  .stat-card.accent .k{ color:var(--accent); }
+  .stat-card .big{ font-family:'Lora',serif; font-size:32px; color:var(--primary); font-weight:700; margin-bottom:10px; }
+  .stat-card p{ margin:0; font-size:14px; }
+
+  .callout{ background:var(--tint); border-radius:10px; padding:20px 24px; font-size:14.5px; }
+  .callout .label{ text-transform:uppercase; font-size:10.5px; letter-spacing:.09em; font-weight:700; color:var(--accent); margin-bottom:8px; }
+
+  .src{ font-size:12px; font-style:italic; color:var(--muted); margin-top:16px; }
+
+  /* chart */
+  .chart-wrap{ overflow-x:auto; }
+  .bar-label{ font-size:11.5px; fill:var(--ink); }
+  .bar-value{ font-size:12px; font-weight:700; fill:var(--ink); font-family:'Inter',sans-serif; }
+  .axis{ font-size:10.5px; fill:var(--muted); }
+
+  /* priority matrix */
+  .matrix{ display:grid; grid-template-columns:230px 1fr; gap:26px; align-items:start; }
+  @media (max-width:720px){ .matrix{ grid-template-columns:1fr; } }
+  .legend-item{ display:flex; gap:10px; align-items:flex-start; margin-bottom:16px; }
+  .legend-item .dot{ flex:none; width:26px; height:26px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; font-family:'Lora',serif;}
+  .legend-item span{ font-size:13px; padding-top:3px; }
+  .plot{ position:relative; aspect-ratio:1/0.72; border-radius:8px; overflow:hidden; border:1px solid var(--border); }
+  .quad{ position:absolute; width:50%; height:50%; }
+  .quad.tl{ top:0; left:0; background:var(--tint); }
+  .quad.tr{ top:0; left:50%; background:var(--accent-light); }
+  .quad.bl{ top:50%; left:0; background:var(--red-light); }
+  .quad.br{ top:50%; left:50%; background:#F2F2F0; }
+  .qlabel{ position:absolute; font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:8px; }
+  .qlabel.tl{ top:0; left:0; }
+  .qlabel.tr{ top:0; right:0; color:var(--accent); }
+  .qlabel.bl{ bottom:0; left:0; color:var(--red); }
+  .qlabel.br{ bottom:0; right:0; }
+  .midline-v{ position:absolute; left:50%; top:0; bottom:0; width:1px; background:#C9D6D1; }
+  .midline-h{ position:absolute; top:50%; left:0; right:0; height:1px; background:#C9D6D1; }
+  .point{ position:absolute; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12.5px; font-family:'Lora',serif; }
+  .axis-x{ text-align:center; font-size:11.5px; color:var(--muted); margin-top:8px; }
+  .axis-y{ writing-mode:vertical-rl; transform:rotate(180deg); font-size:11.5px; color:var(--muted); text-align:center; }
+  .matrix-axes{ display:flex; gap:10px; }
+
+  footer{ background:var(--primary); color:#9FC2B7; text-align:center; padding:64px 0; }
+  footer h2{ color:var(--white); font-size:30px; margin-bottom:14px; }
+  footer p{ max-width:560px; margin:0 auto 18px; color:#D9E8E2; font-size:15px; }
+  footer .signed{ margin-top:6px; }
+
+  .pill-table{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  @media (max-width:720px){ .pill-table{ grid-template-columns:1fr; } }
+  .pill-table .card h4{ font-family:'Lora',serif; font-size:13px; text-transform:uppercase; letter-spacing:.08em; margin:0 0 14px; }
+  .pill-table .card.green h4{ color:var(--green); }
+  .pill-table .card.red h4{ color:var(--red); }
+  .pill-table .card.accent h4{ color:var(--accent); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Экспертное заключение</div>
+    <h1>Алексей, вот честный разбор вашей позиции на рынке труда</h1>
+    <p class="lead">Я собрал рыночные данные — вакансии, резюме, отраслевые обзоры — и сопоставил их с вашим профилем. Моя цель: чтобы вы точно знали, какую зарплату просить и в какую компанию звонить первой.</p>
+    <div class="meta">
+      <div><span class="k">Кому</span><span class="v">Алексей, исполнительный директор</span></div>
+      <div><span class="k">Регионы анализа</span><span class="v">Москва · МО · СПб · ЛО</span></div>
+      <div><span class="k">Дата</span><span class="v">17 августа 2026</span></div>
+    </div>
+    <p class="signed">Подготовил Степан, карьерный консультант</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <ol>
+      <li><a href="#s1">Ваш грейд я оцениваю как Senior</a></li>
+      <li><a href="#s2">Как обстоят дела со спросом в вашей нише</a></li>
+      <li><a href="#s3">Я сравнил ваш функционал с типичным рынком</a></li>
+      <li><a href="#s4">Где вы уже готовы, а где я вижу пробелы</a></li>
+      <li><a href="#s5">Где ваши навыки дадут максимум</a></li>
+      <li><a href="#s6">Как я расставляю приоритеты поиска</a></li>
+      <li><a href="#s7">Вот как ваш доход выглядит на фоне рынка</a></li>
+      <li><a href="#s8">Каким я вижу ваш потолок</a></li>
+      <li><a href="#s9">Что вы делаете сверх типичной позиции</a></li>
+      <li><a href="#s10">В чём ваше главное преимущество</a></li>
+      <li><a href="#s11">Что может насторожить рекрутера</a></li>
+      <li><a href="#s12">Целевой портрет работодателя</a></li>
+      <li><a href="#s13">Что я рекомендую сделать</a></li>
+      <li><a href="#s14">Мой итог: что делать прямо сейчас</a></li>
+      <li><a href="#s15">Как я считал</a></li>
+    </ol>
+  </div>
+</nav>
+
+<section id="s1">
+  <div class="wrap">
+    <div class="num">01</div>
+    <h2>Ваш грейд я оцениваю как Senior</h2>
+    <p class="sub">Я смотрю не на стаж как таковой, а на то, какие задачи вы реально решаете каждый день. Вот три причины, почему я ставлю именно этот грейд:</p>
+    <div class="rows">
+      <div class="row"><div class="dot">1</div><div class="rt"><h4>Скорость роста</h4><p>За 5 лет вы прошли путь от линейного руководителя направления до фактического второго лица холдинга. По моим данным, медиана рынка для сопоставимого дохода — это 43 года и 19 лет стажа.</p></div></div>
+      <div class="row"><div class="dot">2</div><div class="rt"><h4>Сложность задач</h4><p>Вы одновременно закрываете операции, HR, юрслужбу, техблок, качество, медицину и безопасность. На рынке это обычно зона 3–4 разных руководителей, а не одного.</p></div></div>
+      <div class="row"><div class="dot">3</div><div class="rt"><h4>Масштаб в управлении</h4><p>До 300 человек персонала и 1500 гостей одновременно на трёх площадках, плюс подтверждённый опыт временного исполнения обязанностей генерального директора.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="wrap">
+    <div class="num">02</div>
+    <h2>Как обстоят дела со спросом в вашей нише</h2>
+    <p class="sub">Отдельного отраслевого отчёта именно по операционным директорам я не нашёл. Но если сложить то, что есть, картина складывается такая:</p>
+    <div class="cards two">
+      <div class="card red">
+        <div class="label">Рынок топ-менеджмента в целом</div>
+        <p>Я вижу конкурентный, не дефицитный рынок. По данным РБК (2026), конкуренция за позиции высшего менеджмента заметно выросла, а поиск и закрытие таких вакансий занимает больше времени, чем раньше. Это рынок работодателя, не кандидата.</p>
+      </div>
+      <div class="card green">
+        <div class="label">Ниша HoReCa / гостинично-курортный менеджмент</div>
+        <p>А здесь картина обратная. По данным Ancor (2025), рынок труда в HoReCa остаётся «кандидатским»: зарплаты растут, сохраняется дефицит и линейного персонала, и топ-менеджеров — включая управляющих отелями.</p>
+      </div>
+    </div>
+    <br>
+    <div class="callout">
+      <div class="label">Мой вывод</div>
+      <p>Общий рынок топ-менеджмента — рынок работодателя, но именно в HoReCa кадров не хватает даже на топ-уровне — и это скорее в вашу пользу. Поэтому я советую точную стратегию поиска через нишевые каналы, а не массовые рассылки.</p>
+    </div>
+    <p class="src">Источники: РБК/Keys Career Services «Топ-менеджеры в 2026 году» (на данных hh.ru, май 2026), Ancor «Тренды и вызовы HoReCa 2025».</p>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="wrap">
+    <div class="num">03</div>
+    <h2>Я сравнил ваш функционал с типичным рынком</h2>
+    <p class="sub">Разница в масштабе видна сразу.</p>
+    <table>
+      <tr><th>Типичный директор на рынке</th><th>Вы</th></tr>
+      <tr><td>Один бизнес-юнит или направление</td><td>Три площадки: 900 + 270 + 210 мест</td></tr>
+      <tr><td>Одна функциональная зона ответственности</td><td>Операции, HR, юрслужба, техблок, качество, медицина, безопасность, логистика — одновременно</td></tr>
+      <tr><td>Отчитывается перед генеральным директором</td><td>Временно исполняет обязанности генерального директора</td></tr>
+      <tr><td>Штат — как правило, один отдел</td><td>20 человек в штате, до ~300 в сезон на трёх площадках</td></tr>
+      <tr><td>Разовые проекты — по согласованию</td><td>Ведёт стратегию стандартизации и подготовки франшизы по всей сети</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="wrap">
+    <div class="num">04</div>
+    <h2>Где вы уже готовы, а где я вижу пробелы</h2>
+    <p class="sub">Разрыв не значит «вы не готовы» — он показывает, что закрывать обучением или точнее формулировать в резюме.</p>
+    <div class="cards two">
+      <div class="card green">
+        <div class="label">Совпадения · крупным шрифтом в резюме</div>
+        <ul class="check">
+          <li>Мультиплощадочная операция (900+270+210 мест), до 300 человек в сезон</li>
+          <li>Сквозное владение HR, юрслужбой, техблоком, качеством, медициной и безопасностью</li>
+          <li>Подтверждённый опыт временного исполнения обязанностей CEO</li>
+          <li>Личный запуск проекта стандартизации и франшизы</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <div class="label">Дефициты · пока не подтверждено</div>
+        <ul class="cross">
+          <li>Живой опыт кризис-менеджмента и работы с надзорными органами</li>
+          <li>Полномочия по P&L/бюджету группы на десятки-сотни млн ₽ — сейчас фокус на издержках и качестве</li>
+          <li>Профильное бизнес-образование — база в ГМУ, не менеджмент/экономика/MBA</li>
+          <li>Опыт вне одной компании и отрасли — вся карьера в одной организации</li>
+          <li>Прямой опыт M&A, привлечения инвестиций, работы с советом директоров</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="wrap">
+    <div class="num">05</div>
+    <h2>Где ваши навыки дадут максимум</h2>
+    <div class="rows">
+      <div class="row"><div class="dot">1</div><div class="rt"><h4>Гостинично-курортный / санаторный бизнес мультиобъектного формата</h4><p>350 000–500 000 ₽ — точный аналог функционала. Ориентиры: Alean Family Resort & SPA, Mantera Resort, Cosmos Hotel Group, AZIMUT Hotels.</p></div></div>
+      <div class="row"><div class="dot">2</div><div class="rt"><h4>Операционное управление сетевыми объектами вне туризма</h4><p>400 000–700 000 ₽ — ресторанные холдинги, фитнес-сети, ритейл-сети. Тот же навык «стандартизация процессов на нескольких площадках», другая отрасль.</p></div></div>
+      <div class="row copper"><div class="dot">3</div><div class="rt"><h4>Текущая организация, новая позиция (первый замгендиректора / COO)</h4><p>Лучший вариант по деньгам и скорости: не нужно доказывать репутацию с нуля, доверие собственника уже есть. Потолок 600 000–700 000 ₽ + перспектива партнёрства.</p></div></div>
+    </div>
+    <br>
+    <div class="card red">
+      <div class="label" style="color:var(--red)">Куда я бы не советовал идти</div>
+      <p>Отдельно стоящие небольшие частные лагеря/базы отдыха вне холдинга — единичные вакансии, 30 000–200 000 ₽, масштаб на порядок меньше текущего. Государственные образовательные/лагерные учреждения — низкие оклады при жёстко ограниченном функционале: меньше денег за меньшую свободу действий.</p>
+    </div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="wrap">
+    <div class="num">06</div>
+    <h2>Как я расставляю приоритеты поиска</h2>
+    <p class="sub">Деньги на рынке × близость к вашему опыту — где искать в первую очередь.</p>
+    <div class="matrix">
+      <div>
+        <div class="legend-item"><div class="dot">1</div><span>Новая позиция в текущей компании</span></div>
+        <div class="legend-item"><div class="dot">2</div><span>Гостинично-курортные холдинги</span></div>
+        <div class="legend-item"><div class="dot">3</div><span>Сетевые ресторан/ритейл/фитнес холдинги</span></div>
+        <div class="legend-item"><div class="dot">4</div><span>Небольшие частные лагеря вне холдинга</span></div>
+        <div class="legend-item"><div class="dot">5</div><span>Гос. лагерные/образовательные учреждения</span></div>
+      </div>
+      <div>
+        <div class="plot">
+          <div class="quad tl"></div><div class="quad tr"></div><div class="quad bl"></div><div class="quad br"></div>
+          <div class="qlabel tl">Оценивать точечно</div>
+          <div class="qlabel tr">Приоритет</div>
+          <div class="qlabel bl">Не приоритет</div>
+          <div class="qlabel br">Рассмотреть</div>
+          <div class="midline-v"></div><div class="midline-h"></div>
+          <div class="point" style="left:83%; top:15%;">1</div>
+          <div class="point" style="left:76%; top:33%;">2</div>
+          <div class="point" style="left:66%; top:54%;">3</div>
+          <div class="point" style="left:20%; top:36%;">4</div>
+          <div class="point" style="left:16%; top:60%;">5</div>
+        </div>
+        <div class="axis-x">деньги на рынке: ниже → выше</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="wrap">
+    <div class="num">07</div>
+    <h2>Вот как ваш доход выглядит на фоне рынка</h2>
+    <p class="sub">Рыночную вилку для вашего уровня и региона я вижу так: 350 000 ₽ (min) — 450 000 ₽ (медиана) — 700 000 ₽ (потолок).</p>
+    <div class="chart-wrap">
+      <svg viewBox="0 0 760 360" width="100%" style="min-width:600px;">
+        <!-- gridlines: baseline(0)=305, top(700k)=35 -->
+        <g class="axis">
+          <line x1="60" y1="35" x2="740" y2="35" stroke="#E4E9E7" stroke-width="1"/>
+          <line x1="60" y1="102.5" x2="740" y2="102.5" stroke="#E4E9E7" stroke-width="1"/>
+          <line x1="60" y1="170" x2="740" y2="170" stroke="#E4E9E7" stroke-width="1"/>
+          <line x1="60" y1="237.5" x2="740" y2="237.5" stroke="#E4E9E7" stroke-width="1"/>
+          <line x1="60" y1="305" x2="740" y2="305" stroke="#C9D6D1" stroke-width="1"/>
+          <text x="10" y="39">700k</text>
+          <text x="10" y="106.5">525k</text>
+          <text x="10" y="174">350k</text>
+          <text x="10" y="241.5">175k</text>
+          <text x="10" y="309">0</text>
+        </g>
+        <!-- bars: values scaled so 700,000 = 270px (35..305) -->
+        <g>
+          <rect x="72" y="216.3" width="70" height="88.7" fill="#1F3B36" rx="3"/>
+          <text x="107" y="206.3" text-anchor="middle" class="bar-value">230,000</text>
+          <text x="107" y="327" text-anchor="middle" class="bar-label">Медиана</text>
+          <text x="107" y="341" text-anchor="middle" class="bar-label">«исп. директор»</text>
+
+          <rect x="182" y="208.6" width="70" height="96.4" fill="#1F3B36" rx="3"/>
+          <text x="217" y="198.6" text-anchor="middle" class="bar-value">250,000</text>
+          <text x="217" y="327" text-anchor="middle" class="bar-label">Медиана</text>
+          <text x="217" y="341" text-anchor="middle" class="bar-label">«опер. директор»</text>
+
+          <rect x="292" y="150.7" width="70" height="154.3" fill="#5C6B67" rx="3"/>
+          <text x="327" y="140.7" text-anchor="middle" class="bar-value">400,000</text>
+          <text x="327" y="327" text-anchor="middle" class="bar-label">Медиана резюме</text>
+          <text x="327" y="341" text-anchor="middle" class="bar-label">кандидатов</text>
+
+          <rect x="402" y="141.1" width="70" height="163.9" fill="#5C6B67" rx="3"/>
+          <text x="437" y="131.1" text-anchor="middle" class="bar-value">425,000</text>
+          <text x="437" y="327" text-anchor="middle" class="bar-label">Аналоги отели/</text>
+          <text x="437" y="341" text-anchor="middle" class="bar-label">загородные</text>
+
+          <rect x="512" y="121.8" width="70" height="183.2" fill="#C0743C" rx="3"/>
+          <text x="547" y="111.8" text-anchor="middle" class="bar-value">475,000</text>
+          <text x="547" y="327" text-anchor="middle" class="bar-label" font-weight="700">Ваш доход</text>
+
+          <rect x="622" y="35" width="70" height="270" fill="#8FA79E" rx="3"/>
+          <text x="657" y="25" text-anchor="middle" class="bar-value">700,000</text>
+          <text x="657" y="327" text-anchor="middle" class="bar-label">Потолок COO</text>
+          <text x="657" y="341" text-anchor="middle" class="bar-label">холдинга</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="s8">
+  <div class="wrap">
+    <div class="num">08</div>
+    <h2>Каким я вижу ваш потолок — сейчас и через год</h2>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="k">Сейчас</div>
+        <div class="big">до 700 000 ₽</div>
+        <p>При формализации новой позиции и переговорах на объективных рыночных данных.</p>
+      </div>
+      <div class="stat-card accent">
+        <div class="k">Через 1 год</div>
+        <div class="big">800 000–900 000 ₽</div>
+        <p>При закрытии финансового/управленческого пробела в образовании и измеримом успехе проекта франшизы.</p>
+      </div>
+    </div>
+    <p class="src">Потолок — не гарантия, а верхняя граница при выполнении конкретных условий (см. мои рекомендации далее).</p>
+  </div>
+</section>
+
+<section id="s9">
+  <div class="wrap">
+    <div class="num">09</div>
+    <h2>Что вы делаете сверх типичной позиции</h2>
+    <p class="sub">Типичная позиция «операционный/исполнительный директор» на hh.ru — управление одним направлением с отчётностью перед CEO. Вы одновременно:</p>
+    <div class="rows">
+      <div class="row"><div class="dot">1</div><div class="rt"><h4>Управляете сетью из трёх площадок</h4><p>900 мест на основной + кураторство ещё двух (270 и 210 мест)</p></div></div>
+      <div class="row copper"><div class="dot">2</div><div class="rt"><h4>Замещаете генерального директора</h4><p>Де-факто являетесь вторым лицом организации</p></div></div>
+      <div class="row"><div class="dot">3</div><div class="rt"><h4>Руководите сквозными функциями</h4><p>Юрслужба, HR/подбор, техническо-инженерный блок, качество, медицина, безопасность, логистика</p></div></div>
+      <div class="row copper"><div class="dot">4</div><div class="rt"><h4>Ведёте стратегический проект</h4><p>Стандартизация процессов и подготовка франшизы для всей сети</p></div></div>
+      <div class="row"><div class="dot">5</div><div class="rt"><h4>Представляете организацию вовне</h4><p>Внешние мероприятия, проверки контрольно-надзорных органов, маркетинговые обсуждения</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="s10" class="dark">
+  <div class="wrap">
+    <div class="num" style="color:#9FC2B7">10</div>
+    <h2>В чём ваше главное преимущество, на мой взгляд</h2>
+    <br>
+    <div class="quote">Я считаю, что за 5 лет вы в одиночку выстроили функционал, который на рынке обычно распределён между операционным, HR- и техническим директором и юристом одновременно — и подтвердили это на объекте с потоком до 1500 человек единовременно. Таких профилей на рынке единицы, а спрос на «универсальных» операционных руководителей мультиплощадочных бизнесов в HoReCa стабильно есть.</div>
+    <h3 style="color:var(--accent); font-size:16px; margin-bottom:18px;">Мягкие навыки, которые я бы подсветил именно в этой нише</h3>
+    <div class="cards two">
+      <div><strong>Кризис-менеджмент в реальном времени</strong><p style="color:#B9CFC7; font-size:13.5px;">Одновременно 900+ детей, конфликты, ЧП, надзорные органы, без права на паузу</p></div>
+      <div><strong>«Играющий тренер»</strong><p style="color:#B9CFC7; font-size:13.5px;">Включение в операционку руками, а не только через отчёты подчинённых</p></div>
+      <div><strong>Построение команды в дефиците кадров</strong><p style="color:#B9CFC7; font-size:13.5px;">Самостоятельный набор ключевых замов «с нуля»</p></div>
+      <div><strong>Переговоры с надзорными органами</strong><p style="color:#B9CFC7; font-size:13.5px;">Опыт госслужбы плюс практика проверок</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="s11">
+  <div class="wrap">
+    <div class="num">11</div>
+    <h2>Что может насторожить рекрутера</h2>
+    <p class="sub">Вот на что я бы обратил внимание — и как это нивелировать.</p>
+    <div class="rows">
+      <div class="row" style="background:var(--green-light)"><div class="dot" style="background:var(--green)">✓</div><div class="rt"><h4>Провалы в стаже</h4><p>Отсутствуют — карьера растёт непрерывно и линейно. Это сильная сторона, не риск.</p></div></div>
+      <div class="row" style="background:var(--red-light)"><div class="dot" style="background:var(--red)">!</div><div class="rt"><h4>Образование</h4><p>Базовое — ГМУ, не менеджмент/экономика/MBA. Компенсирует короткий управленческий/финансовый курс + акцент на практике на собеседовании.</p></div></div>
+      <div class="row" style="background:var(--red-light)"><div class="dot" style="background:var(--red)">!</div><div class="rt"><h4>Одна компания, одна отрасль</h4><p>Вся карьера — в одной организации и нише. Риск для внешних senior-позиций в других отраслях. Компенсирует акцент на широте функционала.</p></div></div>
+      <div class="row" style="background:var(--green-light)"><div class="dot" style="background:var(--green)">✓</div><div class="rt"><h4>Возраст</h4><p>Не риск, а актив — 33 года при доходе на уровне 43-летних медианных кандидатов. С собственниками старшего поколения управленческий вес стоит подтвердить фактами.</p></div></div>
+    </div>
+    <br>
+    <div class="card accent">
+      <div class="label">Конкуренция за позиции: высокая</div>
+      <p>По данным РБК (2026), конкуренция за топ-позиции растёт, закрытие может занимать до полугода — при выходе на внешний рынок я советую закладывать длинный горизонт поиска.</p>
+    </div>
+  </div>
+</section>
+
+<section id="s12">
+  <div class="wrap">
+    <div class="num">12</div>
+    <h2>Каким я вижу вашего целевого работодателя</h2>
+    <div class="cards two">
+      <div class="card">
+        <div class="label">Размер и культура</div>
+        <p>Средние/крупные мультиобъектные компании — от 3+ физических площадок и нескольких сотен сотрудников. Предпринимательская культура с прямым доступом к собственнику — не длинная цепочка согласований.</p>
+      </div>
+      <div class="card accent">
+        <div class="label">Кто принимает решение</div>
+        <p>Чаще собственник или CEO напрямую, не HR-департамент. С собственником — язык риска и денег (P&L, экономия, масштабирование); с HR/техдиром на входе — язык структурированных компетенций.</p>
+      </div>
+    </div>
+    <br>
+    <h3 style="font-size:16px; margin-bottom:14px;">Ориентиры по типу и масштабу — не список открытых вакансий</h3>
+    <table class="tight">
+      <tr><td><strong>AZIMUT Hotels</strong></td><td>Крупнейшая гостиничная сеть России, 63 отеля</td></tr>
+      <tr><td><strong>Cosmos Hotel Group</strong></td><td>Вторая по величине сеть, ~40 отелей в 26+ регионах</td></tr>
+      <tr><td><strong>Alean Family Resort &amp; SPA</strong></td><td>Курортный оператор Черноморского побережья, 9 отелей</td></tr>
+      <tr><td><strong>Mantera Resort</strong></td><td>Курортный оператор в районе Сочи, 15 отелей</td></tr>
+      <tr><td><strong>Amaks Hotels &amp; Resorts</strong></td><td>Сеть из 27 отелей</td></tr>
+    </table>
+    <p class="src">Список — ориентир по типу и масштабу компаний; актуальность открытых вакансий нужно проверять отдельно.</p>
+  </div>
+</section>
+
+<section id="s13">
+  <div class="wrap">
+    <div class="num">13</div>
+    <h2>Что я рекомендую сделать, чтобы поднять доход</h2>
+    <div class="rows">
+      <div class="row"><div class="dot">1</div><div class="rt"><h4>Формализовать новую должность</h4><p>Зафиксировать письменно масштаб функционала (3 площадки, ~300 человек в сезон, юрблок, HR, техблок) — база для позиционирования как «первый заместитель генерального директора / COO холдинга» с потолком 600 000–700 000 ₽.</p></div></div>
+      <div class="row"><div class="dot">2</div><div class="rt"><h4>Привязать часть дохода к результату</h4><p>По данным диагностической встречи, перевыполнение показателей сегодня отдельно не монетизируется. Я советую настоять на KPI/бонусе от выручки, EBITDA, заполняемости или экономии затрат.</p></div></div>
+      <div class="row"><div class="dot">3</div><div class="rt"><h4>Использовать цифры как переговорный аргумент</h4><p>Медиана рынка 400 000 ₽, потолок COO 600 000–700 000 ₽, прямые аналоги в гостиничном деле 350 000–500 000 ₽ — это переводит разговор в плоскость объективных данных.</p></div></div>
+      <div class="row"><div class="dot">4</div><div class="rt"><h4>Обсудить перспективу совладения</h4><p>По данным диагностической встречи, сценарий партнёрства с правом выкупа в принципе допустим — самостоятельный канал роста дохода, не сводимый к окладу.</p></div></div>
+      <div class="row copper"><div class="dot">5</div><div class="rt"><h4>Перевести часть компенсаций в другую форму</h4><p>Служебный автомобиль вместо компенсации топлива, улучшение жилищных условий на территории — увеличивает совокупный доход без формального повышения оклада.</p></div></div>
+      <div class="row copper"><div class="dot">6</div><div class="rt"><h4>Использовать возрастной разрыв как аргумент силы</h4><p>В 33 года и при стаже около 5 лет — уже на уровне дохода, медианного для кандидатов 43 лет со стажем 19 лет. Повод просить рост за счёт скорости и результата.</p></div></div>
+      <div class="row copper"><div class="dot">7</div><div class="rt"><h4>Превратить франшизу в отдельный бонус</h4><p>Зафиксировать проект стандартизации и подготовки франшизы как инициативу с измеримым результатом и договориться о разовой премии за её запуск.</p></div></div>
+      <div class="row copper"><div class="dot">8</div><div class="rt"><h4>Закрыть разрыв в образовании</h4><p>Пройти короткую программу по финансовому/бюджетному управлению (мини-MBA уровня Сколково/ВШЭ) — снимает единственный формальный «красный флаг» для позиций уровня COO/CFO-adjacent.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="s14">
+  <div class="wrap">
+    <div class="num">14</div>
+    <h2>Мой итог: что делать прямо сейчас</h2>
+    <br>
+    <div class="pill-table">
+      <div class="card green">
+        <h4>Вам можно</h4>
+        <ul class="plain">
+          <li>Просить у текущей организации 600 000–700 000 ₽ при формализации позиции первого замгендиректора / COO</li>
+          <li>Рассматривать внешние предложения в гостинично-курортных холдингах сопоставимого масштаба, вилка 400 000–600 000 ₽</li>
+          <li>Использовать данные этого анализа как переговорный аргумент — не «мне кажется», а рыночный факт</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h4>Вам нельзя</h4>
+        <ul class="plain">
+          <li>Уходить в отдельно стоящие небольшие лагеря/базы отдыха вне холдинга — потеря и в деньгах, и в масштабе</li>
+          <li>Соглашаться на позицию с размытым названием без формализации бюджета/KPI</li>
+          <li>Рассматривать госсектор (образовательные/лагерные учреждения) — низкие оклады при меньшей свободе действий</li>
+        </ul>
+      </div>
+      <div class="card accent">
+        <h4>Срочно закрыть</h4>
+        <ul class="plain">
+          <li>Базовые финансовые компетенции уровня P&L/бюджетирования группы (курс / мини-MBA)</li>
+          <li>«Историю» карьеры для интервью — глубина функционала как преимущество, а не узость одной компании как ограничение</li>
+        </ul>
+      </div>
+    </div>
+    <br>
+    <div class="quote" style="font-style:normal;">
+      <strong style="color:#fff;">Мой практический совет:</strong> на собеседовании завтра просите 600 000–700 000 ₽ при формализации новой позиции. Если ищете снаружи — начинайте с гостинично-курортных холдингов сопоставимого масштаба, а не с одиночных лагерей.
+    </div>
+  </div>
+</section>
+
+<section id="s15">
+  <div class="wrap">
+    <div class="num">15</div>
+    <h2>Как я считал</h2>
+    <div class="cards two">
+      <div class="card">
+        <div class="label">Вакансии и резюме</div>
+        <p>Я искал на hh.ru по названию должности («операционный директор», «исполнительный директор»), регионы Москва/МО/СПб/ЛО — 423 активные вакансии. Резюме отбирал по специализации (CEO, COO, CCO, HRD, CLO, CFO), отрасли и опыту от 6 лет. Изучил 72 резюме, из них 70 — с указанной зарплатой.</p>
+      </div>
+      <div class="card accent">
+        <div class="label">Контекст рынка труда</div>
+        <p>Дополнительно я опирался на РБК/Keys Career Services «Топ-менеджеры в 2026 году: конкуренция растёт» (июнь 2026, на данных hh.ru за май 2026) и Ancor «Тренды и кадровые вызовы HoReCa 2025». Список компаний-ориентиров — по Forbes.ru «Крупнейшие отельные сети России 2024» и официальным сайтам компаний.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Готов обсудить дальнейшие шаги</h2>
+    <p>Если по каким-то пунктам нужны уточнения, или хотите обсудить план разговора с руководством — я на связи.</p>
+    <p class="signed">С уважением, Степан</p>
+  </div>
+</footer>
+
+</body>
+</html>
